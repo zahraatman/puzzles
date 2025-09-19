@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Professor Layton Coding Puzzles</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; background: #f4f4f4; }
+  h2 { color: #2c3e50; }
+  section { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+  button { margin-top: 10px; }
+  pre { background: #eee; padding: 10px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Professor Layton Coding Puzzles</h1>
+
+<section>
+  <h2>1. Filter even numbers</h2>
+  <button onclick="testFilterEven()">Test filterEvenNumbers</button>
+  <pre id="output1"></pre>
+</section>
+
+<section>
+  <h2>2. Filter people over 30</h2>
+  <button onclick="testFilterPeople()">Test filterPeopleOver30</button>
+  <pre id="output2"></pre>
+</section>
+
+<section>
+  <h2>3. Stack implementation</h2>
+  <button onclick="testStack()">Test Stack</button>
+  <pre id="output3"></pre>
+</section>
+
+<section>
+  <h2>4. Queue implementation</h2>
+  <button onclick="testQueue()">Test Queue</button>
+  <pre id="output4"></pre>
+</section>
+
+<section>
+  <h2>5. Remove vowels from string</h2>
+  <button onclick="testRemoveVowels()">Test removeVowels</button>
+  <pre id="output5"></pre>
+</section>
+
+<section>
+  <h2>6. Unique elements from two arrays</h2>
+  <button onclick="testUniqueElements()">Test uniqueElements</button>
+  <pre id="output6"></pre>
+</section>
+
+<script>
+// 1. Filter even numbers
+function filterEvenNumbers(arr) {
+  return arr.filter(num => num % 2 === 0);
+}
+
+function testFilterEven() {
+  const result = filterEvenNumbers([1,2,3,4,5,6,7,8,9,10]);
+  document.getElementById('output1').textContent = JSON.stringify(result);
+}
+
+
+// 2. Person object + filter over 30
+class Person {
+  constructor(name, age, email) {
+    this.name = name;
+    this.age = age;
+    this.email = email;
+  }
+}
+
+function filterPeopleOver30(people) {
+  return people.filter(person => person.age > 30);
+}
+
+function testFilterPeople() {
+  const people = [
+    new Person("Alice", 25, "alice@example.com"),
+    new Person("Bob", 35, "bob@example.com"),
+    new Person("Charlie", 40, "charlie@example.com"),
+  ];
+  const result = filterPeopleOver30(people);
+  // Affiche uniquement noms et âges pour la lisibilité
+  const simplified = result.map(p => ({name: p.name, age: p.age}));
+  document.getElementById('output2').textContent = JSON.stringify(simplified, null, 2);
+}
+
+
+// 3. Stack class
+class Stack {
+  constructor() {
+    this.items = [];
+  }
+  push(element) {
+    this.items.push(element);
+  }
+  pop() {
+    if(this.isEmpty()) return null;
+    return this.items.pop();
+  }
+  peek() {
+    if(this.isEmpty()) return null;
+    return this.items[this.items.length-1];
+  }
+  isEmpty() {
+    return this.items.length === 0;
+  }
+  size() {
+    return this.items.length;
+  }
+}
+
+function testStack() {
+  const stack = new Stack();
+  stack.push(1);
+  stack.push(2);
+  stack.push(3);
+  const popped = stack.pop();
+  const peeked = stack.peek();
+  const size = stack.size();
+  document.getElementById('output3').textContent = `Popped: ${popped}\nPeek: ${peeked}\nSize: ${size}\nItems: ${JSON.stringify(stack.items)}`;
+}
+
+
+// 4. Queue class
+class Queue {
+  constructor() {
+    this.items = [];
+  }
+  enqueue(element) {
+    this.items.push(element);
+  }
+  dequeue() {
+    if(this.isEmpty()) return null;
+    return this.items.shift();
+  }
+  front() {
+    if(this.isEmpty()) return null;
+    return this.items[0];
+  }
+  isEmpty() {
+    return this.items.length === 0;
+  }
+  size() {
+    return this.items.length;
+  }
+}
+
+function testQueue() {
+  const queue = new Queue();
+  queue.enqueue(1);
+  queue.enqueue(2);
+  queue.enqueue(3);
+  const dequeued = queue.dequeue();
+  const front = queue.front();
+  const size = queue.size();
+  document.getElementById('output4').textContent = `Dequeued: ${dequeued}\nFront: ${front}\nSize: ${size}\nItems: ${JSON.stringify(queue.items)}`;
+}
+
+
+// 5. Remove vowels
+function removeVowels(str) {
+  return str.replace(/[aeiouAEIOU]/g, '');
+}
+
+function testRemoveVowels() {
+  const input = "Professor Layton and Luke Triton";
+  const result = removeVowels(input);
+  document.getElementById('output5').textContent = result;
+}
+
+
+// 6. Unique elements from two arrays
+function uniqueElements(arr1, arr2) {
+  const combined = arr1.concat(arr2);
+  return [...new Set(combined)];
+}
+
+function testUniqueElements() {
+  const arr1 = [1, 2, 3, 4];
+  const arr2 = [3, 4, 5, 6];
+  const result = uniqueElements(arr1, arr2);
+  document.getElementById('output6').textContent = JSON.stringify(result);
+}
+</script>
+
+</body>
+</html>
